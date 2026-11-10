@@ -1,0 +1,116 @@
+#pptpreviewer {
+    width: 100%;
+    min-width: 0;
+}
+
+#pptpreviewer .pptpreviewer-title {
+    margin-bottom: 1rem;
+}
+
+#pptpreviewer .pptpreviewer-intro {
+    margin-bottom: 1rem;
+}
+
+#toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+    background: #f5f5f5;
+    border-bottom: 1px solid #ddd;
+}
+
+#slide-counter {
+    min-width: 8rem;
+    text-align: center;
+}
+
+#slide-thumbnails {
+    display: flex;
+    gap: 8px;
+    max-width: 100%;
+    padding: 10px 0;
+    overflow-x: auto;
+}
+
+#pptx-container .slides-toolbar {
+    display: none;
+}
+
+#slide-thumbnails .pptpreviewer-thumbnail {
+    position: relative;
+    flex: 0 0 120px;
+    width: 120px;
+    height: 68px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid #bbb;
+    background: #fff;
+}
+
+#slide-thumbnails .pptpreviewer-thumbnail:focus,
+#slide-thumbnails .pptpreviewer-thumbnail:hover {
+    border-color: #0f6cbf;
+}
+
+#slide-thumbnails .pptpreviewer-thumbnail-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    pointer-events: none;
+}
+
+#slide-thumbnails img,
+#slide-thumbnails button,
+#slide-thumbnails .slide-thumbnail,
+#slide-thumbnails .pptx-thumbnail {
+    flex: 0 0 auto;
+    max-width: 120px;
+    cursor: pointer;
+}
+
+#pptx-container {
+    width: 100%;
+    height: 90vh;
+    min-height: 320px;
+    overflow: auto;
+    background: #fff;
+}
+
+#pptpreviewer:fullscreen {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    overflow: auto;
+    background: #fff;
+}
+
+#pptpreviewer:fullscreen #pptx-container {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+}
+
+@media (max-width: 576px) {
+    #toolbar {
+        gap: 6px;
+        padding: 8px;
+    }
+
+    #toolbar .btn {
+        flex: 1 1 auto;
+    }
+
+    #slide-counter {
+        order: -1;
+        flex: 1 0 100%;
+        text-align: left;
+    }
+
+    #pptx-container {
+        height: 75vh;
+        min-height: 280px;
+    }
+}
