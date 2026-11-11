@@ -1,2 +1,25 @@
-# PPT-Previewer
-This repo contains files for a PPTX Viewer for LearnX &amp; EduNex LMS.  Currently, there are no plugins in these LMS platform that allows you to view PPTX.  When you click on a .pptx file, it automatically downloads rather than opening up to let you view them.  The only option is to upload the .pptx view in presentation mode.  But when uploaded as a file, the .pptx automatically downloads instead of opening up.
+# PPT Previewer
+
+PPT Previewer is a Moodle activity module (`mod_pptpreviewer`) for LearnX and
+EduNex LMS. It is intended to let teachers add PowerPoint presentations to a
+course and let students view the slides in their browser instead of only
+downloading the `.pptx` file.
+
+## Requirements
+
+- Moodle 4.0 or later
+- PowerPoint presentations in `.pptx` format
+
+## Installation
+
+Package the plugin directory as a ZIP file named `pptpreviewer.zip`, preserving
+the plugin's top-level directory. Install it through **Site administration →
+Plugins → Install plugins**, or place the `pptpreviewer` directory in Moodle's
+`mod` directory and complete the upgrade through the Moodle administration
+interface.
+
+## Development status
+
+The `main` branch contains the initial plugin foundation. Activity database
+schema, capabilities, upload form, callbacks, privacy provider, and
+backup/restore support are implemented in the subsequent Task 1 work.
