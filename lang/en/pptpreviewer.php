@@ -27,3 +27,8 @@ defined('MOODLE_INTERNAL') || die();
 $string['modulename'] = 'PPT Previewer';
 $string['modulenameplural'] = 'PPT Previewers';
 $string['pluginname'] = 'PPT Previewer';
+$string['pptfile'] = 'PowerPoint presentation';
+$string['pptfile_help'] = 'Upload a single PowerPoint presentation in .pptx format.';
+$string['pptpreviewer:addinstance'] = 'Add a new PPT Previewer activity';
+$string['pptpreviewer:view'] = 'View PPT Previewer activities';
+$string['privacy:metadata'] = 'The PPT Previewer activity does not store personal data.';
