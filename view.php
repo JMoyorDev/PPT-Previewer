@@ -55,7 +55,8 @@ $completion = new completion_info($course);
 $completion->set_module_viewed($cm);
 
 $renderable = new \mod_pptpreviewer\output\page($presentationdata);
+$renderer = $PAGE->get_renderer('mod_pptpreviewer');
 
 echo $OUTPUT->header();
-echo $OUTPUT->render($renderable);
+echo $renderer->render_page($renderable);
 echo $OUTPUT->footer();
