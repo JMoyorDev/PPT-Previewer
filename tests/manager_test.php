@@ -63,6 +63,7 @@ final class manager_test extends \advanced_testcase {
         global $USER;
 
         $this->resetAfterTest();
+        $this->setAdminUser();
 
         $course = $this->getDataGenerator()->create_course();
         $instance = $this->getDataGenerator()->create_module('pptpreviewer', [
@@ -77,26 +78,55 @@ final class manager_test extends \advanced_testcase {
             MUST_EXIST
         );
         $context = \context_module::instance($cm->id);
+        $record = manager::get_instance((int)$instance->id);
+        $itemid = (int)$record->pptfile;
+
+        $this->assertGreaterThan(0, $itemid);
 
         get_file_storage()->create_file_from_string([
             'contextid' => $context->id,
-            'component' => 'mod_pptpreviewer',
-            'filearea' => 'pptfile',
-            'itemid' => 0,
+            'component' => file_manager::COMPONENT,
+            'filearea' => file_manager::FILEAREA,
+            'itemid' => $itemid,
             'filepath' => '/',
             'filename' => 'lecture.pptx',
             'userid' => $USER->id,
         ], 'test presentation contents');
 
-        $file = file_manager::get_presentation_file((int)$cm->id);
+        $filemanager = new file_manager($context, $itemid);
+        $metadata = $filemanager->get_file_metadata();
 
-        $this->assertNotNull($file);
-        $this->assertSame('lecture.pptx', $file['filename']);
-        $this->assertSame(strlen('test presentation contents'), $file['filesize']);
-        $this->assertInstanceOf(\moodle_url::class, $file['url']);
-        $this->assertInstanceOf(\moodle_url::class, $file['downloadurl']);
-        $this->assertStringContainsString('/pluginfile.php/', $file['url']->out(false));
-        $this->assertStringContainsString('forcedownload=1', $file['downloadurl']->out(false));
+        $this->assertTrue($filemanager->has_file());
+        $this->assertNotNull($metadata);
+        $this->assertSame('lecture.pptx', $metadata['filename']);
+        $this->assertSame(strlen('test presentation contents'), $metadata['filesize']);
+        $this->assertInstanceOf(\moodle_url::class, $filemanager->get_file_url());
+        $this->assertInstanceOf(\moodle_url::class, $filemanager->get_download_url());
+        $this->assertStringContainsString('/pluginfile.php/', $filemanager->get_file_url()->out(false));
+        $this->assertStringContainsString('forcedownload=1', $filemanager->get_download_url()->out(false));
         $this->assertTrue(manager::has_presentation((int)$cm->id));
+    }
+
+    /**
+     * Tests that no presentation is reported when no file has been uploaded.
+     *
+     * @return void
+     */
+    public function test_no_presentation_without_file(): void {
+        $this->resetAfterTest();
+
+        $course = $this->getDataGenerator()->create_course();
+        $instance = $this->getDataGenerator()->create_module('pptpreviewer', [
+            'course' => $course->id,
+        ]);
+        $cm = get_coursemodule_from_instance(
+            'pptpreviewer',
+            $instance->id,
+            $course->id,
+            false,
+            MUST_EXIST
+        );
+
+        $this->assertFalse(manager::has_presentation((int)$cm->id));
     }
 }
