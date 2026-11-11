@@ -184,6 +184,10 @@ define(['jquery'], function($) {
 
         function refreshViewer() {
             updateCounter($container);
+            var $slides = $container.find('.slide');
+            if ($slides.length) {
+                $container.find('#pptx-loading-placeholder').remove();
+            }
             buildThumbnails($container, $thumbnails);
         }
 
