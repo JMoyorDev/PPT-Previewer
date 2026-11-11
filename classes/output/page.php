@@ -54,7 +54,7 @@ class page implements \renderable, \templatable {
     /**
      * Export data for the Mustache viewer template.
      *
-     * @param \renderer_base $output Renderer used to format the introduction.
+     * @param \renderer_base $output Renderer required by the templatable interface.
      * @return array
      */
     public function export_for_template(\renderer_base $output) {
@@ -62,7 +62,7 @@ class page implements \renderable, \templatable {
             'ppturl' => $this->ppturl,
             'downloadurl' => $this->downloadurl,
             'title' => $this->title,
-            'intro' => $output->format_text($this->intro, FORMAT_HTML),
+            'intro' => $this->intro,
         ];
     }
 }
