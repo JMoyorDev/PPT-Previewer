@@ -1,0 +1,17 @@
+<div id="pptpreviewer" class="pptpreviewer">
+    <h2 class="pptpreviewer-title">{{title}}</h2>
+    {{#intro}}
+        <div class="pptpreviewer-intro">{{{intro}}}</div>
+    {{/intro}}
+
+    {{> mod_pptpreviewer/toolbar }}
+
+    <div id="slide-thumbnails" class="pptpreviewer-thumbnails"
+         data-template="{{#str}} slide, mod_pptpreviewer {{/str}}"
+         role="navigation" aria-label="{{#str}} thumbnails, mod_pptpreviewer {{/str}}"></div>
+    <div id="pptx-container" class="pptpreviewer-slides"
+         data-ppturl="{{ppturl}}"
+         data-load-error="{{#str}} loaderror, mod_pptpreviewer {{/str}}">
+        {{#str}} loading, mod_pptpreviewer {{/str}}
+    </div>
+</div>
