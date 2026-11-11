@@ -41,6 +41,7 @@ $PAGE->set_title(format_string($instance->name));
 $PAGE->set_heading(format_string($course->fullname));
 $PAGE->set_context($context);
 $PAGE->requires->css(new moodle_url('/mod/pptpreviewer/styles/viewer.css'));
+$PAGE->requires->js_call_amd('mod_pptpreviewer/viewer', 'init', [$presentationdata['pptxurl']]);
 
 $event = \mod_pptpreviewer\event\course_module_viewed::create([
     'objectid' => $instance->id,
