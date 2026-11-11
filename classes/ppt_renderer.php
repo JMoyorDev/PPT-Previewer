@@ -32,7 +32,7 @@ class ppt_renderer {
      * @param \stdClass $cm Course module record.
      * @return array
      */
-            public static function prepare_data(\stdClass $instance, \stdClass $cm): array {
+    public static function prepare_data(\stdClass $instance, \stdClass $cm): array {
         $context = \context_module::instance((int)$cm->id);
         $filemanager = new file_manager($context, (int)$instance->pptfile);
 
@@ -42,7 +42,6 @@ class ppt_renderer {
         if ($url === null || $downloadurl === null || $metadata === null) {
             throw new \moodle_exception('filenotfound', 'error');
         }
-
         return [
             'pptxurl' => $url->out(false),
             'downloadurl' => $downloadurl->out(false),
@@ -53,4 +52,3 @@ class ppt_renderer {
         ];
     }
 }
-

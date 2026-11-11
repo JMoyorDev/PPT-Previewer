@@ -18,6 +18,10 @@ Plugins → Install plugins**, or place the `pptpreviewer` directory in Moodle's
 `mod` directory and complete the upgrade through the Moodle administration
 interface.
 
+The PPTX viewer's JavaScript libraries are bundled under `vendor/pptxjs`; no
+external CDN access is required. Their license notices are included alongside
+the files.
+
 ## Development status
 
 The `main` branch contains the initial plugin foundation. Activity database

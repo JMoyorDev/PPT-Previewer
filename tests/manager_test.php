@@ -103,6 +103,10 @@ final class manager_test extends \advanced_testcase {
         $this->assertInstanceOf(\moodle_url::class, $filemanager->get_file_url());
         $this->assertInstanceOf(\moodle_url::class, $filemanager->get_download_url());
         $this->assertStringContainsString('/pluginfile.php/', $filemanager->get_file_url()->out(false));
+        $this->assertStringContainsString(
+            '/pptfile/' . $itemid . '/',
+            $filemanager->get_file_url()->out(false)
+        );
         $this->assertStringContainsString('forcedownload=1', $filemanager->get_download_url()->out(false));
         $this->assertTrue(manager::has_presentation((int)$cm->id));
     }
