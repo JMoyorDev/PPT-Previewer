@@ -33,18 +33,22 @@ class ppt_renderer {
      * @return array
      */
     public static function prepare_data(\stdClass $instance, \stdClass $cm): array {
-        $file = file_manager::get_presentation_file((int)$cm->id);
-        if ($file === null) {
+        $context = \context_module::instance((int)$cm->id);
+        $filemanager = new file_manager($context, (int)$instance->pptfile);
+
+        $url = $filemanager->get_file_url();
+        $downloadurl = $filemanager->get_download_url();
+        $metadata = $filemanager->get_file_metadata();
+        if ($url === null || $downloadurl === null || $metadata === null) {
             throw new \moodle_exception('filenotfound', 'error');
         }
-
         return [
-            'pptxurl' => $file['url']->out(false),
-            'downloadurl' => $file['downloadurl']->out(false),
+            'pptxurl' => $url->out(false),
+            'downloadurl' => $downloadurl->out(false),
             'title' => format_string($instance->name),
             'intro' => format_module_intro('pptpreviewer', $instance, (int)$cm->id),
-            'filename' => $file['filename'],
-            'filesize' => $file['filesize'],
+            'filename' => $metadata['filename'],
+            'filesize' => $metadata['filesize'],
         ];
     }
 }

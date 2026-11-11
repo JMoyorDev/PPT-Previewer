@@ -49,13 +49,16 @@ class manager {
         return self::get_instance((int)$cm->instance);
     }
 
-    /**
+        /**
      * Checks whether a course module has a stored PPTX presentation.
      *
      * @param int $cmid Course module ID.
      * @return bool
      */
     public static function has_presentation(int $cmid): bool {
-        return file_manager::get_presentation_file($cmid) !== null;
+        $instance = self::get_instance_by_cmid($cmid);
+        $context = \context_module::instance($cmid);
+
+        return (new file_manager($context, (int)$instance->pptfile))->has_file();
     }
 }
