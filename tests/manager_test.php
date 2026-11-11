@@ -82,7 +82,7 @@ final class manager_test extends \advanced_testcase {
             'contextid' => $context->id,
             'component' => 'mod_pptpreviewer',
             'filearea' => 'pptfile',
-            'itemid' => 0,
+            'itemid' => (int)$instance->pptfile,
             'filepath' => '/',
             'filename' => 'lecture.pptx',
             'userid' => $USER->id,
@@ -96,6 +96,10 @@ final class manager_test extends \advanced_testcase {
         $this->assertInstanceOf(\moodle_url::class, $file['url']);
         $this->assertInstanceOf(\moodle_url::class, $file['downloadurl']);
         $this->assertStringContainsString('/pluginfile.php/', $file['url']->out(false));
+        $this->assertStringContainsString(
+            '/pptfile/' . (int)$instance->pptfile . '/',
+            $file['url']->out(false)
+        );
         $this->assertStringContainsString('forcedownload=1', $file['downloadurl']->out(false));
         $this->assertTrue(manager::has_presentation((int)$cm->id));
     }

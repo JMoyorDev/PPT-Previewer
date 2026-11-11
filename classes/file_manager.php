@@ -37,11 +37,13 @@ class file_manager {
     public static function get_presentation_file(int $cmid): ?array {
         $cm = get_coursemodule_from_id('pptpreviewer', $cmid, 0, false, MUST_EXIST);
         $context = \context_module::instance($cm->id);
+        $instance = manager::get_instance((int)$cm->instance);
+        $itemid = (int)$instance->pptfile;
         $files = get_file_storage()->get_area_files(
             $context->id,
             'mod_pptpreviewer',
             'pptfile',
-            0,
+            $itemid,
             'filename',
             false
         );
@@ -55,7 +57,7 @@ class file_manager {
                 $context->id,
                 'mod_pptpreviewer',
                 'pptfile',
-                0,
+                $itemid,
                 $file->get_filepath(),
                 $file->get_filename()
             );
@@ -63,7 +65,7 @@ class file_manager {
                 $context->id,
                 'mod_pptpreviewer',
                 'pptfile',
-                0,
+                $itemid,
                 $file->get_filepath(),
                 $file->get_filename(),
                 true

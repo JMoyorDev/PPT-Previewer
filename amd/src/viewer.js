@@ -5,35 +5,75 @@ define(['jquery'], function($) {
     var vendorpath = M.cfg.wwwroot + '/mod/pptpreviewer/vendor/pptxjs/';
 
     /**
+     * Load a legacy script as a global instead of registering it as an AMD module.
+     *
+     * @param {string} filename Script file under the vendor directory.
+     * @return {object} A jQuery promise.
+     */
+    function loadGlobalScript(filename) {
+        return $.ajax({
+            url: vendorpath + filename,
+            dataType: 'text',
+            cache: true
+        }).then(function(source) {
+            var amddefine = window.define;
+            try {
+                window.define = undefined;
+                $.globalEval(source);
+            } finally {
+                window.define = amddefine;
+            }
+        });
+    }
+
+    /**
      * Load the PPTX.js dependencies in order, without loading another jQuery.
      *
      * @return {object} A jQuery promise.
      */
     function loadAssets() {
-        if ($.fn.pptxToHtml && $.fn.divs2slides &&
-                window.FileReaderJS && window.JSZipUtils) {
+        if ($.fn.pptxToHtml && $.fn.divs2slides && window.FileReaderJS &&
+                window.JSZip && window.JSZipUtils && window.d3 && window.nv) {
             return $.Deferred().resolve().promise();
         }
 
         if (!assetspromise) {
-            assetspromise = $.getScript(vendorpath + 'jszip.min.js')
+            assetspromise = loadGlobalScript('jszip.min.js')
                 .then(function() {
-                    return $.getScript(vendorpath + 'filereader.js');
+                    return loadGlobalScript('jszip-utils.min.js');
                 })
                 .then(function() {
-                    return $.getScript(vendorpath + 'divs2slides.js');
+                    return loadGlobalScript('filereader.js');
                 })
                 .then(function() {
-                    return $.getScript(vendorpath + 'pptxjs.js');
+                    return loadGlobalScript('d3.min.js');
                 })
                 .then(function() {
-                    if (!$.fn.pptxToHtml || !$.fn.divs2slides ||
-                            !window.FileReaderJS || !window.JSZipUtils) {
-                        return $.Deferred().reject();
+                    return loadGlobalScript('nv.d3.min.js');
+                })
+                .then(function() {
+                    return loadGlobalScript('dingbat.js');
+                })
+                .then(function() {
+                    return loadGlobalScript('pptxjs.min.js');
+                })
+                .then(function() {
+                    return loadGlobalScript('divs2slides.min.js');
+                })
+                .then(function() {
+                    if (!$.fn.pptxToHtml || !$.fn.divs2slides || !window.FileReaderJS ||
+                            !window.JSZip || !window.JSZipUtils || !window.d3 || !window.nv) {
+                        return $.Deferred().reject(
+                            new Error('One or more PPTX.js dependencies did not initialize.')
+                        );
                     }
                 })
-                .fail(function() {
+                .fail(function(jqxhr, status, error) {
                     assetspromise = null;
+                    window.console.error(
+                        'PPT Previewer failed to load its required viewer assets.',
+                        error || status
+                    );
                 });
         }
 
@@ -154,6 +194,13 @@ define(['jquery'], function($) {
                         id: 'mod-pptpreviewer-pptxjs-css',
                         rel: 'stylesheet',
                         href: vendorpath + 'pptxjs.css'
+                    }).appendTo('head');
+                }
+                if (!document.getElementById('mod-pptpreviewer-nvd3-css')) {
+                    $('<link>', {
+                        id: 'mod-pptpreviewer-nvd3-css',
+                        rel: 'stylesheet',
+                        href: vendorpath + 'nv.d3.min.css'
                     }).appendTo('head');
                 }
 
