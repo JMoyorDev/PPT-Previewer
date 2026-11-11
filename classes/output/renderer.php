@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace mod_pptpreviewer;
+namespace mod_pptpreviewer\output;
 
 defined('MOODLE_INTERNAL') || die();
 
