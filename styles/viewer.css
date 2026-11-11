@@ -38,6 +38,14 @@
     display: none;
 }
 
+#pptx-container .slide {
+    display: block !important;
+}
+
+#pptx-container .slide[style*="display: none"] {
+    display: none !important;
+}
+
 #slide-thumbnails .pptpreviewer-thumbnail {
     position: relative;
     flex: 0 0 120px;
