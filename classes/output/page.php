@@ -42,16 +42,13 @@ class page implements \renderable, \templatable {
     /**
      * Create viewer page data.
      *
-     * @param string $ppturl URL of the presentation to display.
-     * @param string $downloadurl URL for downloading the original file.
-     * @param string $title Activity title.
-     * @param string $intro Activity introduction.
+     * @param array $presentationdata Data returned by ppt_renderer::prepare_data().
      */
-    public function __construct($ppturl, $downloadurl, $title, $intro) {
-        $this->ppturl = $ppturl;
-        $this->downloadurl = $downloadurl;
-        $this->title = $title;
-        $this->intro = $intro;
+    public function __construct(array $presentationdata) {
+        $this->ppturl = $presentationdata['pptxurl'];
+        $this->downloadurl = $presentationdata['downloadurl'];
+        $this->title = $presentationdata['title'];
+        $this->intro = $presentationdata['intro'];
     }
 
     /**
