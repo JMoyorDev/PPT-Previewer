@@ -187,6 +187,8 @@ define(['jquery'], function($) {
             var $slides = $container.find('.slide');
             if ($slides.length) {
                 $container.find('#pptx-loading-placeholder').remove();
+            } else if (!$container.find('.slides-loadnig-msg').length) {
+                showLoadError();
             }
             buildThumbnails($container, $thumbnails);
         }
