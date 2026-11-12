@@ -157,6 +157,7 @@ define(['jquery'], function($) {
                 transform: 'scale(' + scale + ')',
                 transformOrigin: 'top left'
             });
+            $preview[0].style.setProperty('display', 'block', 'important');
             $button.append($preview);
             $thumbnails.append($button);
         });
@@ -187,6 +188,19 @@ define(['jquery'], function($) {
             var $slides = $container.find('.slide');
             if ($slides.length) {
                 $container.find('#pptx-loading-placeholder').remove();
+
+                var current = parseInt($container.find('#slides-slide-num').first().text(), 10);
+                if (!current || current > $slides.length) {
+                    current = 1;
+                }
+
+                $slides.each(function(index) {
+                    var display = index + 1 === current ? 'block' : 'none';
+                    if (this.style.getPropertyValue('display') !== display ||
+                            this.style.getPropertyPriority('display') !== 'important') {
+                        this.style.setProperty('display', display, 'important');
+                    }
+                });
             } else if (!$container.find('.slides-loadnig-msg').length) {
                 showLoadError();
             }
