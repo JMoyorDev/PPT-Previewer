@@ -81,7 +81,6 @@ define(['jquery'], function($) {
     }
 
     /**
-    /**
      * Update the visible slide counter.
      *
      * @param {jQuery} $container Presentation container.
@@ -187,11 +186,37 @@ define(['jquery'], function($) {
                         this.style.setProperty('display', display, 'important');
                     }
                 });
+                fitSlide($slides.eq(currentSlide - 1));
                 updateCounter($container, currentSlide);
             } else if (!$container.find('.slides-loadnig-msg').length) {
                 showLoadError();
             }
             buildThumbnails($container, $thumbnails);
+        }
+
+        function fitSlide($slide) {
+            var slide = $slide[0];
+            var slideWidth = slide.offsetWidth;
+            var slideHeight = slide.offsetHeight;
+            var container = $container[0];
+
+            if (!slideWidth || !slideHeight || !container.clientWidth || !container.clientHeight) {
+                return;
+            }
+
+            var scale = Math.min(
+                container.clientWidth / slideWidth,
+                container.clientHeight / slideHeight,
+                1
+            );
+            var transform = 'scale(' + scale + ')';
+
+            if (slide.style.transformOrigin !== 'center center') {
+                slide.style.transformOrigin = 'center center';
+            }
+            if (slide.style.transform !== transform) {
+                slide.style.transform = transform;
+            }
         }
 
         function goToSlide(target) {
@@ -280,6 +305,9 @@ define(['jquery'], function($) {
                 goToSlide(currentSlide + 1);
             }
         });
+
+        $(window).on('resize.pptpreviewer', refreshViewer);
+        $(document).on('fullscreenchange.pptpreviewer', refreshViewer);
     }
 
     return {

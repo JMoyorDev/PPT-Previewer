@@ -4,8 +4,6 @@
         <div class="pptpreviewer-intro">{{{intro}}}</div>
     {{/intro}}
 
-    {{> mod_pptpreviewer/toolbar }}
-
     <div id="slide-thumbnails" class="pptpreviewer-thumbnails"
          data-template="{{#str}} slide, mod_pptpreviewer {{/str}}"
          role="navigation" aria-label="{{#str}} thumbnails, mod_pptpreviewer {{/str}}"></div>
@@ -14,4 +12,6 @@
          data-load-error="{{#str}} loaderror, mod_pptpreviewer {{/str}}">
         <div id="pptx-loading-placeholder">{{#str}} loading, mod_pptpreviewer {{/str}}</div>
     </div>
+
+    {{> mod_pptpreviewer/toolbar }}
 </div>
