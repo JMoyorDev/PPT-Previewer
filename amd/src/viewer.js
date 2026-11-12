@@ -81,31 +81,18 @@ define(['jquery'], function($) {
     }
 
     /**
-     * Send a keyboard event to PPTX.js, which owns slide selection.
-     *
-     * @param {string} key Keyboard key.
-     * @param {number} keyCode Legacy key code.
-     */
-    function sendKey(key, keyCode) {
-        $(document).trigger($.Event('keydown', {
-            key: key,
-            keyCode: keyCode,
-            which: keyCode
-        }));
-    }
-
     /**
-     * Update the visible slide counter when PPTX.js exposes slide numbers.
+     * Update the visible slide counter.
      *
      * @param {jQuery} $container Presentation container.
+     * @param {number} current Current slide number.
      */
-    function updateCounter($container) {
+    function updateCounter($container, current) {
         var $counter = $('#slide-counter');
-        var current = parseInt($container.find('#slides-slide-num').first().text(), 10);
-        var total = parseInt($container.find('#slides-total-slides-num').first().text(), 10);
+        var total = $container.find('.slide').length;
         var template = $counter.attr('data-template');
 
-        if (!current || !total || !template) {
+        if (!total || !template) {
             return;
         }
 
@@ -172,6 +159,7 @@ define(['jquery'], function($) {
         var $root = $('#pptpreviewer');
         var $container = $('#pptx-container');
         var $thumbnails = $('#slide-thumbnails');
+        var currentSlide = 1;
 
         if (!$root.length || !$container.length || $root.data('pptpreviewerInitialized')) {
             return;
@@ -184,27 +172,36 @@ define(['jquery'], function($) {
         }
 
         function refreshViewer() {
-            updateCounter($container);
             var $slides = $container.find('.slide');
             if ($slides.length) {
                 $container.find('#pptx-loading-placeholder').remove();
 
-                var current = parseInt($container.find('#slides-slide-num').first().text(), 10);
-                if (!current || current > $slides.length) {
-                    current = 1;
+                if (currentSlide > $slides.length) {
+                    currentSlide = $slides.length;
                 }
 
                 $slides.each(function(index) {
-                    var display = index + 1 === current ? 'block' : 'none';
+                    var display = index + 1 === currentSlide ? 'block' : 'none';
                     if (this.style.getPropertyValue('display') !== display ||
                             this.style.getPropertyPriority('display') !== 'important') {
                         this.style.setProperty('display', display, 'important');
                     }
                 });
+                updateCounter($container, currentSlide);
             } else if (!$container.find('.slides-loadnig-msg').length) {
                 showLoadError();
             }
             buildThumbnails($container, $thumbnails);
+        }
+
+        function goToSlide(target) {
+            var total = $container.find('.slide').length;
+            if (!total || !isFinite(target) || target < 1 || target > total) {
+                return;
+            }
+
+            currentSlide = target;
+            refreshViewer();
         }
 
         loadAssets().done(function() {
@@ -226,17 +223,9 @@ define(['jquery'], function($) {
 
                 $container.pptxToHtml({
                     pptxFileUrl: ppturl,
-                    slideMode: true,
+                    slideMode: false,
                     slidesScale: '100%',
-                    keyBoardShortCut: true,
-                    slideModeConfig: {
-                        first: 1,
-                        nav: true,
-                        keyBoardShortCut: true,
-                        showSlideNum: true,
-                        showTotalSlideNum: true,
-                        autoSlide: false
-                    }
+                    keyBoardShortCut: false
                 });
             } catch (error) {
                 $root.data('pptpreviewerInitialized', false);
@@ -255,21 +244,11 @@ define(['jquery'], function($) {
         }).fail(showLoadError);
 
         $('#prev-btn').on('click', function() {
-            var $control = $container.find('#slides-prev');
-            if ($control.length) {
-                $control.trigger('click');
-            } else {
-                sendKey('ArrowLeft', 37);
-            }
+            goToSlide(currentSlide - 1);
         });
 
         $('#next-btn').on('click', function() {
-            var $control = $container.find('#slides-next');
-            if ($control.length) {
-                $control.trigger('click');
-            } else {
-                sendKey('ArrowRight', 39);
-            }
+            goToSlide(currentSlide + 1);
         });
 
         $('#fullscreen-btn').on('click', function() {
@@ -286,15 +265,7 @@ define(['jquery'], function($) {
 
         $root.on('click', '#slide-thumbnails [data-slide-index]', function() {
             var target = parseInt($(this).attr('data-slide-index'), 10);
-            var current = parseInt($container.find('#slides-slide-num').first().text(), 10) || 1;
-            var nextControl = $container.find('#slides-next');
-            var previousControl = $container.find('#slides-prev');
-            var steps = Math.abs(target - current);
-            var control = target > current ? nextControl : previousControl;
-
-            for (var index = 0; index < steps && control.length; index++) {
-                control.trigger('click');
-            }
+            goToSlide(target);
         });
 
         $(document).on('keydown.pptpreviewer', function(event) {
@@ -303,9 +274,10 @@ define(['jquery'], function($) {
                 return;
             }
 
-            if (event.key === 'ArrowLeft' || event.which === 37 ||
-                    event.key === 'ArrowRight' || event.which === 39) {
-                window.setTimeout(refreshViewer, 0);
+            if (event.key === 'ArrowLeft' || event.which === 37) {
+                goToSlide(currentSlide - 1);
+            } else if (event.key === 'ArrowRight' || event.which === 39) {
+                goToSlide(currentSlide + 1);
             }
         });
     }
